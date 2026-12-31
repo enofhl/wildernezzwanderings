@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servant of Twelve | Wildernezz Wanderings</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#f6ecdc;
+    --sand-deep:#ecdcc0;
+    --rock:#b5472a;
+    --rock-dark:#7d2c17;
+    --night:#1d1410;
+    --ember:#e8a33d;
+    --ink:#2b1d16;
+    --muted:#6e5a4d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:88px 0}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(29,20,16,.92);backdrop-filter:blur(8px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-family:Fraunces,serif;font-weight:700;color:var(--sand);text-decoration:none;font-size:1.1rem}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{color:#e9d9bf;text-decoration:none;font-size:.92rem;font-weight:500}
+  nav ul a:hover{color:var(--ember)}
+  @media(max-width:700px){nav ul li:not(:last-child){display:none}}
+
+  .btn{display:inline-block;background:var(--ember);color:var(--night);font-weight:600;padding:14px 28px;border-radius:999px;text-decoration:none;transition:transform .15s, background .15s}
+  .btn:hover{transform:translateY(-2px);background:#f3b852}
+  .btn.ghost{background:transparent;color:var(--sand);border:2px solid rgba(246,236,220,.5)}
+  .btn.ghost:hover{background:rgba(246,236,220,.12)}
+  nav .btn{padding:8px 18px;font-size:.9rem}
+
+  /* hero */
+  .hero{position:relative;color:var(--sand);text-align:center;padding:130px 0 150px;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 108%, #ffcf7a 0, #f08a3c 18%, transparent 46%),
+      linear-gradient(180deg,#1d1410 0%,#4a2218 45%,#b5472a 100%)}
+  .hero .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 12%,#fff8,transparent),radial-gradient(1px 1px at 40% 35%,#fff6,transparent),radial-gradient(1.5px 1.5px at 85% 40%,#fff6,transparent),radial-gradient(1px 1px at 10% 50%,#fff6,transparent),radial-gradient(1px 1px at 55% 8%,#fff8,transparent);opacity:.9}
+  .hero .mesas{position:absolute;left:0;right:0;bottom:-1px;height:130px}
+  .hero .wrap{position:relative}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;font-weight:600;color:var(--ember);margin-bottom:18px}
+  .hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:900;margin-bottom:18px}
+  .hero .tag{font-family:Fraunces,serif;font-style:italic;font-size:clamp(1.15rem,2.6vw,1.6rem);color:#f3dcc0;margin-bottom:34px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin-bottom:38px;font-weight:500}
+  .hero .meta span::before{content:"✦ ";color:var(--ember)}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* generic */
+  .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:600;color:var(--rock);margin-bottom:12px}
+  h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:20px}
+  .lead{font-size:1.2rem;color:var(--muted);max-width:720px}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  @media(max-width:820px){.two{grid-template-columns:1fr;gap:32px}}
+  .pull{background:var(--night);color:var(--sand);border-radius:var(--radius);padding:36px;font-family:Fraunces,serif;font-size:1.5rem;line-height:1.3;position:relative}
+  .pull::before{content:"“";position:absolute;top:-6px;left:18px;font-size:5rem;color:var(--ember);line-height:1}
+  .pull p{padding-top:26px}
+  .pull small{display:block;margin-top:16px;font-family:Inter,sans-serif;font-size:.85rem;color:#d3bf9f}
+
+  /* tribes */
+  .tribes{background:var(--sand-deep)}
+  .tribe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:36px}
+  .tribe{background:var(--sand);border-radius:12px;padding:18px 10px;text-align:center;font-family:Fraunces,serif;font-weight:700;border-bottom:4px solid var(--rock);transition:transform .15s}
+  .tribe:hover{transform:translateY(-3px)}
+  .tribe span{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+
+  /* pillars */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:40px}
+  .card{background:#fffaf1;border-radius:var(--radius);padding:30px;box-shadow:0 2px 0 var(--sand-deep),0 10px 30px -18px rgba(70,30,10,.4)}
+  .card .ico{font-size:1.8rem;margin-bottom:12px}
+  .card h3{font-size:1.35rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.98rem}
+
+  /* highlights (dark) */
+  .dark{background:var(--night);color:var(--sand)}
+  .dark .kicker{color:var(--ember)}
+  .dark .lead{color:#d3bf9f}
+  .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:44px}
+  .hl article{border:1px solid rgba(246,236,220,.18);border-radius:var(--radius);padding:32px}
+  .hl h3{font-size:1.5rem;color:var(--ember);margin-bottom:10px}
+  .hl p{color:#e4d3b8}
+
+  /* schedule */
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:40px}
+  .day{background:#fffaf1;border-radius:var(--radius);padding:24px;border-top:5px solid var(--rock)}
+  .day.sab{border-top-color:var(--ember)}
+  .day b{font-family:Fraunces,serif;font-size:1.25rem;display:block}
+  .day small{color:var(--rock);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+  .day p{margin-top:10px;color:var(--muted);font-size:.95rem}
+  .note{margin-top:22px;font-size:.9rem;color:var(--muted)}
+
+  /* stats */
+  .stats{background:var(--rock);color:#fff3e2;padding:64px 0}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;text-align:center}
+  .stat-row b{display:block;font-family:Fraunces,serif;font-size:3rem;font-weight:900}
+  .stat-row span{font-size:.92rem;opacity:.9}
+
+  /* past */
+  .past-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:36px}
+  .past{background:#fffaf1;border-radius:var(--radius);padding:30px}
+  .past .yr{font-family:Fraunces,serif;font-weight:900;font-size:2.6rem;color:var(--rock)}
+  .past h3{font-size:1.2rem;margin:4px 0 10px}
+  .past p{color:var(--muted);font-size:.97rem}
+
+  /* details */
+  .details{background:linear-gradient(180deg,var(--sand-deep),var(--sand))}
+  .price{background:var(--night);color:var(--sand);border-radius:24px;padding:44px;text-align:center}
+  .price .amt{font-family:Fraunces,serif;font-weight:900;font-size:5rem;color:var(--ember);line-height:1}
+  .price p{margin-top:10px;color:#d3bf9f}
+  .price ul{list-style:none;text-align:left;margin:26px auto 30px;max-width:320px}
+  .price li{padding:7px 0 7px 30px;position:relative;border-top:1px solid rgba(246,236,220,.12)}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--ember);font-weight:700}
+  .faq details{background:#fffaf1;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq details p{margin-top:10px;color:var(--muted);font-size:.97rem}
+
+  /* register */
+  .register{background:linear-gradient(180deg,#4a2218,#1d1410);color:var(--sand);text-align:center}
+  .register h2{margin-bottom:14px}
+  .register p{max-width:560px;margin:0 auto 32px;color:#e4d3b8;font-size:1.1rem}
+
+  footer{background:#120c09;color:#a89580;text-align:center;padding:34px 0;font-size:.88rem}
+  footer a{color:var(--ember)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  nav ul li:last-child .btn{white-space:nowrap}
+  .sot{background:linear-gradient(180deg,#1d1410,#4a2218);color:var(--sand);text-align:center;padding:80px 0 72px}
+  .sot h1{font-size:clamp(2.4rem,7vw,4.4rem);margin-bottom:16px}
+  .sot p{max-width:620px;margin:0 auto;color:#f3dcc0}
+  section .cards{margin-top:0}
+  .body{max-width:680px;text-align:center}
+  .body p{margin-bottom:22px}
+  .notice{background:#fffaf1;border-left:5px solid var(--rock);border-radius:12px;padding:20px 24px;margin:32px 0;text-align:left}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Wildernezz Wanderings</a>
+    <ul><li><a href="index.html">Home</a></li></ul>
+  </div>
+</nav>
+
+<header class="sot">
+  <div class="wrap">
+    <p class="eyebrow">Leader pre-registration · By personal invitation</p>
+    <h1>Servant of Twelve</h1>
+    <p>SOTs are 30 to 50 people committed to being intercessors, storytellers, and givers.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cards">
+      <div class="card"><h3>Intercessor</h3><p>Pray for 12 people, for a month to over a year, asking the Holy Spirit to move in their lives even before they come.</p></div>
+      <div class="card"><h3>Storyteller</h3><p>Share the purpose and mission of Wildernezz Wanderings.</p></div>
+      <div class="card"><h3>Giver</h3><p>Give your 12 a gift that symbolizes God's constant care over them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap body">
+    <h2>Lead by example</h2>
+    <p>By signing up first, you can tell the friends you invite, inside and outside the fold: "I have done this. I've gone before you. Join us as we wander with Jesus and find our way home."</p>
+    <div class="notice"><b>This is not general registration.</b> This page is only for people who have been personally invited to serve as an SOT. General registration will open later, closer to the event.</div>
+    <a class="btn" href="https://buy.stripe.com/9B6cN5fOUaZO47A1ZbgIo02">Sign up as an SOT</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2027 Wildernezz Wanderings · Moab, Utah</p>
+  </div>
+</footer>
+</body>
+</html>
