@@ -35,7 +35,7 @@
   nav{position:sticky;top:0;z-index:20;background:rgba(29,20,16,.92);backdrop-filter:blur(8px)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
   nav .brand{font-family:Fraunces,serif;font-weight:700;color:var(--sand);text-decoration:none;font-size:1.1rem}
-  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul{display:flex;align-items:center;gap:22px;list-style:none}
   nav ul a{color:#e9d9bf;text-decoration:none;font-size:.92rem;font-weight:500}
   nav ul a:hover{color:var(--ember)}
   @media(max-width:700px){nav ul li:not(:last-child){display:none}}
@@ -45,6 +45,8 @@
   .btn.ghost{background:transparent;color:var(--sand);border:2px solid rgba(246,236,220,.5)}
   .btn.ghost:hover{background:rgba(246,236,220,.12)}
   nav .btn{padding:8px 18px;font-size:.9rem}
+  nav .brand,nav .btn{white-space:nowrap}
+  @media(max-width:360px){nav .wrap{padding:0 14px}nav .brand{font-size:.98rem}nav .btn{padding:7px 12px;font-size:.82rem}}
 
   /* hero */
   .hero{position:relative;color:var(--sand);text-align:center;padding:130px 0 150px;overflow:hidden;
